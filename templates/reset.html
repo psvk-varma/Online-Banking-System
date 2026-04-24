@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+    <h2>Reset Password</h2>
+
+    <form method="POST" action="/reset_password">
+
+        <input type="hidden" name="username" value="{{ username }}">
+
+        <input type="password" name="new_password" placeholder="Enter New Password" required>
+
+        <button type="submit">Update Password</button>
+
+    </form>
+
+    <a href="/">Back to Login</a>
+
+</div>
+
+{% endblock %}

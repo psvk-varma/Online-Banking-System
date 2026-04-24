@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card">
+    <h2>Forgot Password</h2>
+
+    <form method="POST">
+
+        <input type="text" name="username" placeholder="Enter Username" required>
+
+        <button type="submit">Send OTP</button>
+
+    </form>
+
+    <p style="color:red;">{{ message }}</p>
+
+    <a href="/">Back to Login</a>
+</div>
+
+{% endblock %}

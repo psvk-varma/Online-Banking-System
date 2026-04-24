@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Welcome {{ username }}</h2>
+
+<!-- Account Info -->
+<div class="dashboard-cards">
+
+    <div class="info-card">
+        <h4>Account Number</h4>
+        <p>XXXXXX{{ acc_id }}</p>
+    </div>
+
+    <div class="info-card">
+        <h4>Balance</h4>
+        <p>₹ {{ balance }}</p>
+    </div>
+
+</div>
+
+<!-- Graph -->
+<div class="graph-card">
+    <h3>Monthly Balance</h3>
+    <div class="chart-container">
+        <canvas id="balanceChart"></canvas>
+    </div>
+</div>
+
+<!-- Last Transactions -->
+<div class="transaction-card">
+
+    <h3>Recent Transactions</h3>
+
+    <table>
+        <tr>
+            <th>Type</th>
+            <th>Amount</th>
+            <th>Date</th>
+        </tr>
+
+        {% for t in transactions %}
+        <tr>
+            <td>{{ t[2] }}</td>
+
+            {% if t[2] == 'deposit' %}
+                <td class="credit">+ ₹{{ t[3] }}</td>
+            {% else %}
+                <td class="debit">- ₹{{ t[3] }}</td>
+            {% endif %}
+
+            <td>{{ t[4] }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+</div>
+
+<!-- Chart JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+const ctx = document.getElementById('balanceChart').getContext('2d');
+
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: {{ months | tojson }},
+        datasets: [{
+            label: 'Balance',
+            data: {{ balances | tojson }},
+            borderWidth: 2,
+            fill: true
+        }]
+    }
+});
+</script>
+
+{% endblock %}

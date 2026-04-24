@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="layout">
+
+   
+
+    <!-- Main Content -->
+    <div class="main">
+
+        <h2>Deposit</h2>
+
+        <div class="deposit-card">
+
+            <form method="POST">
+
+                <label>Amount</label>
+
+                <div class="amount-box">
+                    <span>₹</span>
+                    <input type="number" name="amount" placeholder="Enter amount" required>
+                </div>
+
+                <!-- Payment icons (UI only) -->
+                <div class="payment-icons">
+                    <img src="https://img.icons8.com/color/48/visa.png"/>
+                    <img src="https://img.icons8.com/color/48/mastercard.png"/>
+                    <img src="https://img.icons8.com/color/48/paypal.png"/>
+                </div>
+
+                <div class="buttons">
+                    <button type="submit" class="btn-primary">Deposit</button>
+                    <a href="/dashboard" class="btn-secondary">Cancel</a>
+                </div>
+
+            </form>
+
+            {% if message %}
+            <p class="success-msg">{{ message }}</p>
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

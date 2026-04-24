@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="transfer-container">
+
+    <h2>💸 Send Money</h2>
+
+    <!-- User Info -->
+    <div class="user-info">
+        Logged in as: <strong>{{ session['user'] }}</strong>
+    </div>
+
+    <!-- Form Card -->
+    <div class="card">
+
+        <form method="POST" action="/transfer">
+
+            <label>Receiver Account ID</label>
+            <input type="number" name="to_account" placeholder="Enter account ID" required>
+
+            <label>Amount (₹)</label>
+            <input type="number" name="amount" placeholder="Enter amount" required>
+
+            <button type="submit">Send Money</button>
+
+        </form>
+
+        
+        {% if message %}
+        <p id="msg" class="message">{{ message }}</p>
+        {% endif %}
+        
+
+    </div>
+
+    <a href="/dashboard" class="back-btn">← Back to Dashboard</a>
+
+</div>
+<script>
+    setTimeout(function() {
+        var msg = document.getElementById("msg");
+        if (msg) {
+            msg.style.display = "none";
+        }
+    }, 3000); // 5 seconds
+</script>
+
+{% endblock %}
